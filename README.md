@@ -4,7 +4,7 @@
 ![rank](https://make.fun/badge/best-card-game-20261218-0000/airdropgodx24/best-card-game-20261218-0000/rank.svg)
 ![reward](https://make.fun/badge/best-card-game-20261218-0000/airdropgodx24/best-card-game-20261218-0000/reward.svg)
 
-Entered in [Make the best card game on make.fun](https://make.fun/c/best-card-game-20261218-0000).
+Entered in [Make the best card game on make.fun](https://make.fun/bounty/best-card-game-20261218-0000).
 
 A complete card duel in the browser. The River Keeper's hand is face up:
 read his intent, counter his suit, chain FLOW by repeating your own suit,
