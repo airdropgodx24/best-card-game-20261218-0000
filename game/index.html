@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDELINE — ferry the last market barge across a flooding night river</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/table.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div class="fighter keeper-side">
+      <div class="fighter-name"><span class="face keeper-face">K</span> RIVER KEEPER</div>
+      <div class="hullbar"><div id="keeper-hull-fill"></div><span id="keeper-hull-text">HULL 24</span></div>
+      <div class="pips" id="keeper-rope" title="Keeper rope"></div>
+    </div>
+    <div id="crossing-box">
+      <div id="game-title-small">TIDELINE</div>
+      <div id="crossing-text">CROSSING 1</div>
+      <div id="deck-text">DECK 26</div>
+    </div>
+    <div class="fighter player-side">
+      <div class="fighter-name">YOU · BARGE CAPTAIN <span class="face player-face">YOU</span></div>
+      <div class="hullbar"><div id="player-hull-fill"></div><span id="player-hull-text">HULL 24</span></div>
+      <div class="pips" id="player-rope" title="Your rope"></div>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="river">
+      <div id="keeper-hand" class="hand" aria-label="River Keeper hand, face up"></div>
+      <div id="keeper-intent"></div>
+
+      <div id="trick-zone">
+        <div class="trick-slot" id="keeper-slot"><div class="slot-label">KEEPER PLAYS</div><div class="slot-card"></div></div>
+        <div id="barge-scene" aria-hidden="true">
+          <svg viewBox="0 0 340 150">
+            <path class="wave w1" d="M0 118 Q 30 104 60 118 T 120 118 T 180 118 T 240 118 T 300 118 T 340 118" />
+            <path class="wave w2" d="M0 134 Q 30 122 60 134 T 120 134 T 180 134 T 240 134 T 300 134 T 340 134" />
+            <g id="barge">
+              <rect x="118" y="52" width="34" height="34" rx="4" class="crate c1"/>
+              <rect x="152" y="40" width="38" height="46" rx="4" class="crate c2"/>
+              <rect x="190" y="56" width="30" height="30" rx="4" class="crate c3"/>
+              <path d="M92 92 L248 92 L226 116 L116 116 Z" class="hull-wood"/>
+              <rect x="166" y="14" width="6" height="42" class="mast"/>
+              <path d="M172 16 L214 44 L172 44 Z" class="sail"/>
+              <circle cx="169" cy="10" r="7" class="lamp"/>
+            </g>
+            <g class="reeds"><path d="M26 124 L20 78 M40 124 L42 70 M54 124 L62 84"/><path d="M292 124 L286 80 M306 124 L308 68 M320 124 L328 86"/></g>
+          </svg>
+          <div id="crates-text">CRATES ABOARD 0</div>
+        </div>
+        <div class="trick-slot" id="player-slot"><div class="slot-label">YOU PLAY</div><div class="slot-card"></div></div>
+      </div>
+
+      <div id="message" role="status">The river is rising.</div>
+      <div id="player-hand" class="hand" aria-label="Your hand"></div>
+      <div id="controls">
+        <button id="bank-button" type="button">BANK A CARD <span>+3 rope · repair 1 hull</span></button>
+        <button id="help-button" type="button">HOW TO PLAY <span>H</span></button>
+        <div id="keys-hint">Click a card, or press 1–5 · B banks</div>
+      </div>
+    </section>
+
+    <aside id="legend">
+      <h2>SUIT CURRENT</h2>
+      <div class="cycle">
+        <div class="cycle-row tide-row"><b>≈ TIDE</b><span>beats</span><b>⬢ STONE</b></div>
+        <div class="cycle-row stone-row"><b>⬢ STONE</b><span>beats</span><b>▲ REED</b></div>
+        <div class="cycle-row reed-row"><b>▲ REED</b><span>beats</span><b>⌒ GULL</b></div>
+        <div class="cycle-row gull-row"><b>⌒ GULL</b><span>beats</span><b>≈ TIDE</b></div>
+      </div>
+      <div class="rule-note"><b>+3</b> power when your suit beats theirs</div>
+      <div class="rule-note"><b>FLOW +2</b> repeat your last suit to chain</div>
+      <div class="rule-note"><b>SNAP!</b> equal values steal 3 hull</div>
+      <div class="rule-note">Card cost is rope ●●●.<br>Win a crossing: <b>+2 rope, +1 crate</b></div>
+      <h2>CROSSING LOG</h2>
+      <ol id="log"></ol>
+    </aside>
+  </main>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="overlay-kicker">A CARD DUEL ON A FLOODING RIVER</div>
+      <h1 id="overlay-title">TIDELINE</h1>
+      <p id="overlay-sub">Ferry the last market barge across the night river.<br>
+      The Keeper's hand is face up — read it, counter it, chain your suits.</p>
+      <div id="overlay-cards"></div>
+      <button id="start-button" type="button">CAST OFF ▶</button>
+      <p id="overlay-keys">Mouse or keys 1–5 to play · B to bank a card · Enter to start</p>
+    </div>
+  </div>
+  <div id="floaters"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
